@@ -1,9 +1,11 @@
 import { profile } from '../data/profile'
+import { Bubbles } from './Bubbles'
 
 export function Hero() {
   return (
     <div className="relative overflow-hidden">
-      {/* Soft glow, a quieter nod to the old bubbles. */}
+      <Bubbles />
+      {/* Soft glow behind the heading. */}
       <div
         aria-hidden
         className="pointer-events-none absolute -top-40 left-1/2 h-[32rem] w-[32rem] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
