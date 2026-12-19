@@ -1,5 +1,5 @@
 import { asset } from '../asset'
-import { achievements, education, experience, skills, type CvEntry } from '../data/cv'
+import { achievements, education, experience, skills, summary, type CvEntry } from '../data/cv'
 import { profile } from '../data/profile'
 import { Section } from './Section'
 
@@ -14,8 +14,9 @@ function Timeline({ heading, entries }: { heading: string; entries: CvEntry[] })
             <p className="text-xs text-subtle">{e.dates}</p>
             <p className="font-semibold text-heading">{e.title}</p>
             <p className="text-sm text-muted">{e.org}</p>
+            {e.intro && <p className="mt-2 text-sm italic text-muted">{e.intro}</p>}
             {e.points.length > 0 && (
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+              <ul className="mt-2 max-w-3xl list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
                 {e.points.map((p) => (
                   <li key={p}>{p}</li>
                 ))}
@@ -50,31 +51,30 @@ export function Cv() {
         </a>
       </div>
 
-      <div className="grid gap-12 lg:grid-cols-2">
-        <div className="space-y-12">
-          <Timeline heading="Experience" entries={experience} />
-          <div>
-            <h3 className="mb-4 font-heading text-sm uppercase tracking-wider text-accent">Skills</h3>
-            <dl className="space-y-3">
-              {skills.map((s) => (
-                <div key={s.group} className="sm:grid sm:grid-cols-[9rem_1fr] sm:gap-4">
-                  <dt className="text-sm font-semibold text-heading">{s.group}</dt>
-                  <dd className="text-sm">{s.items.join(' · ')}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+      <p className="mb-12 max-w-3xl text-base leading-relaxed sm:text-lg">{summary}</p>
+
+      <Timeline heading="Experience" entries={experience} />
+
+      <div className="mt-14 grid gap-12 md:grid-cols-2 lg:grid-cols-3">
+        <Timeline heading="Education" entries={education} />
+        <div>
+          <h3 className="mb-4 font-heading text-sm uppercase tracking-wider text-accent">Skills</h3>
+          <dl className="space-y-3">
+            {skills.map((s) => (
+              <div key={s.group}>
+                <dt className="text-sm font-semibold text-heading">{s.group}</dt>
+                <dd className="text-sm">{s.items.join(' · ')}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <div className="space-y-12">
-          <Timeline heading="Education" entries={education} />
-          <div>
-            <h3 className="mb-4 font-heading text-sm uppercase tracking-wider text-accent">Achievements</h3>
-            <ul className="list-disc space-y-1 pl-5 text-sm">
-              {achievements.map((a) => (
-                <li key={a}>{a}</li>
-              ))}
-            </ul>
-          </div>
+        <div>
+          <h3 className="mb-4 font-heading text-sm uppercase tracking-wider text-accent">Achievements</h3>
+          <ul className="list-disc space-y-1 pl-5 text-sm">
+            {achievements.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </Section>
