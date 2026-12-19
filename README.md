@@ -18,4 +18,4 @@ All content lives in `src/data/`, so most updates don't touch components:
 
 - `profile.ts`: name, title, about text, links
 - `projects.ts`: one entry per project card (images go in `public/images/`)
-- `cv.ts`: the on-page CV. Replace `public/kevin-nguyen-cv.pdf` when the PDF changes.
+- `cv.ts`: the on-page CV. Replace the PDF in `public/` when it changes, under a new filename (e.g. `kevin-nguyen-cv-2027.pdf`) so browsers don't show a cached copy, and update `cvPdf` in `profile.ts`.

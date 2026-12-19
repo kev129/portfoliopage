@@ -12,6 +12,6 @@ export const profile = {
   email: 'kevinhnguyen9@gmail.com',
   github: 'https://github.com/kev129',
   linkedin: 'https://www.linkedin.com/in/kevin-nguyen-366a72216/',
-  cvPdf: 'kevin-nguyen-cv.pdf',
+  cvPdf: 'kevin-nguyen-cv-2026.pdf',
   photo: 'images/profile.jpg',
 }

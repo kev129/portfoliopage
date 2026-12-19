@@ -17,16 +17,16 @@ export function Hero() {
         <p className="mt-6 max-w-xl text-base sm:text-lg">{profile.tagline}</p>
         <div className="mt-10 flex flex-wrap gap-4">
           <a
-            href="#projects"
+            href="#about"
             className="rounded-md bg-accent px-5 py-3 text-sm font-semibold text-ink transition hover:bg-accent/90"
           >
-            View my work
+            About me
           </a>
           <a
-            href="#cv"
+            href="#projects"
             className="rounded-md border border-line px-5 py-3 text-sm font-semibold text-white transition hover:border-accent hover:text-accent"
           >
-            Read my CV
+            View my work
           </a>
         </div>
       </div>

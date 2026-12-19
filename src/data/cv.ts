@@ -1,4 +1,4 @@
-// On-page CV. Mirrors public/kevin-nguyen-cv.pdf (source: "Kevin Nguyen Sigma CV 2026").
+// On-page CV. Mirrors public/kevin-nguyen-cv-2026.pdf (source: "Kevin Nguyen Sigma CV 2026").
 // Phone number is left off the page on purpose.
 export type CvEntry = {
   dates: string
