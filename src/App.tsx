@@ -19,7 +19,7 @@ export default function App() {
         <Cv />
         <Contact />
       </main>
-      <footer className="border-t border-line py-8 text-center text-xs text-slate-500">
+      <footer className="border-t border-line py-8 text-center text-xs text-subtle">
         © {year} {profile.name}. Built with React, TypeScript and Tailwind.
       </footer>
     </div>

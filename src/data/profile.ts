@@ -1,6 +1,9 @@
 export const profile = {
   name: 'Kevin Nguyen',
-  title: 'Software Engineer at OurRitual',
+  // Hero subtitle: a large lead word over the smaller current role.
+  titleLead: 'Currently',
+  role: 'Software Developer',
+  company: 'OurRitual',
   tagline: 'I build internal tools, test automation and data pipelines that keep products reliable.',
   quote: 'It isn’t 10,000 hours that creates outliers, it’s 10,000 iterations.',
   about: [

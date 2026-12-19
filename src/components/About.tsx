@@ -19,7 +19,7 @@ export function About() {
               <p key={i}>{p}</p>
             ),
           )}
-          <blockquote className="border-l-2 border-accent-warm pl-4 italic text-slate-400">“{profile.quote}”</blockquote>
+          <blockquote className="border-l-2 border-accent-warm pl-4 italic text-muted">“{profile.quote}”</blockquote>
         </div>
         <img
           src={asset(profile.photo)}
@@ -27,7 +27,7 @@ export function About() {
           width={480}
           height={480}
           loading="lazy"
-          className="mx-auto w-48 rounded-2xl border border-line object-cover sm:w-64 md:order-none"
+          className="mx-auto w-48 rounded-md border border-line object-cover sm:w-64 md:order-none"
         />
       </div>
     </Section>

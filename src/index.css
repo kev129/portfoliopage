@@ -1,28 +1,62 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Design system: UI UX Pro Max "Dark Mode (OLED)", fonts self-hosted via Fontsource. */
 @theme {
+  /* UI UX Pro Max "Minimalism & Swiss Style", light. */
+  --color-ink: #f8fafc;         /* page background */
+  --color-panel: #ffffff;       /* cards */
+  --color-line: #e2e8f0;        /* borders, dividers */
+  --color-accent: #0369a1;      /* links, buttons, focus */
+  --color-accent-warm: #b45309; /* quote rule */
+  --color-heading: #0f172a;
+  --color-body: #334155;
+  --color-muted: #475569;
+  --color-subtle: #64748b;
+  --color-on-accent: #ffffff;   /* text on accent buttons */
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, monospace;
+}
+
+/* Dark mode: the previous dark design, same fonts. Toggled by the .dark class on <html>. */
+html.dark {
+  color-scheme: dark;
   --color-ink: #020617;
   --color-panel: #0f172a;
   --color-line: #1e293b;
   --color-accent: #22c55e;
   --color-accent-warm: #fbbf24;
-  --font-sans: "Fira Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Fira Code", ui-monospace, monospace;
+  --color-heading: #ffffff;
+  --color-body: #cbd5e1;
+  --color-muted: #94a3b8;
+  --color-subtle: #94a3b8;
+  --color-on-accent: #020617;
+}
+
+html.dark .bubbles span {
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-accent) 27%, transparent), 0 0 40px var(--color-accent), 0 0 80px var(--color-accent);
+  opacity: 0.7;
+}
+html.dark .bubbles span:nth-child(even) {
+  background: #4fc3dc;
+  box-shadow: 0 0 0 8px #4fc3dc44, 0 0 40px #4fc3dc, 0 0 80px #4fc3dc;
 }
 
 html {
+  color-scheme: light;
   scroll-behavior: smooth;
   /* Keeps section headings clear of the sticky nav when jumping via anchor links. */
   scroll-padding-top: 4.5rem;
 }
 
 body {
-  @apply bg-ink font-sans text-slate-300 antialiased;
+  @apply bg-ink font-sans text-body antialiased transition-colors duration-200;
 }
 
 h1, h2, h3 {
-  @apply font-mono tracking-tight;
+  @apply font-heading tracking-tight;
 }
 
 a, button {
@@ -49,17 +83,18 @@ a, button {
   height: 24px;
   flex: none;
   border-radius: 9999px;
+  /* Soft blue bubbles that sit quietly on the pale page. */
   background: var(--color-accent);
-  box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-accent) 27%, transparent), 0 0 40px var(--color-accent), 0 0 80px var(--color-accent);
-  opacity: 0.7;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-accent) 15%, transparent), 0 0 24px color-mix(in srgb, var(--color-accent) 40%, transparent);
+  opacity: 0.35;
   animation: bubble-rise linear infinite;
   animation-duration: calc(120s / var(--i));
   animation-delay: calc(-120s / var(--i) * var(--d) / 11);
 }
 
 .bubbles span:nth-child(even) {
-  background: #4fc3dc;
-  box-shadow: 0 0 0 8px #4fc3dc44, 0 0 40px #4fc3dc, 0 0 80px #4fc3dc;
+  background: #38bdf8;
+  box-shadow: 0 0 0 6px #38bdf826, 0 0 24px #38bdf866;
 }
 
 @keyframes bubble-rise {

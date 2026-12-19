@@ -10,8 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/archivo": "^5.3.1",
     "@fontsource/fira-code": "^5.3.1",
-    "@fontsource/fira-sans": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

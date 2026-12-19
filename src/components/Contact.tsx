@@ -10,7 +10,7 @@ export function Contact() {
         </p>
         <a
           href={`mailto:${profile.email}`}
-          className="mt-8 inline-block rounded-md bg-accent px-6 py-3 text-sm font-semibold text-ink hover:bg-accent/90"
+          className="mt-8 inline-block rounded-md bg-accent px-6 py-3 text-sm font-semibold text-on-accent hover:bg-accent/90"
         >
           Say hello
         </a>
