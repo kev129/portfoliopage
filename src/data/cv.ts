@@ -1,26 +1,37 @@
-// On-page CV. Mirrors public/kevin-nguyen-cv-2026.pdf (source: "Kevin Nguyen Sigma CV 2026").
-// Phone number is left off the page on purpose.
+// On-page CV: the full version (source: Google Doc "Kevin Nguyen CV 2026 (updated Dec 2026)").
+// The PDF in public/ is the one-page cut ("Kevin Nguyen CV 2026 (one page)"). Phone number is left off the page on purpose.
 export type CvEntry = {
   dates: string
   title: string
   org: string
+  intro?: string
   points: string[]
   stack?: string
 }
+
+export const summary =
+  "Software engineer with nearly three years' experience building full-stack internal tools, payment and scheduling integrations, and test automation for a digital health platform. I take problems from diagnosis to shipped fix and focus on measurable results for support, operations and finance teams. A confident communicator who works closely with non-technical stakeholders and enjoys a challenge."
 
 export const experience: CvEntry[] = [
   {
     dates: 'Mar 2024 – Present',
     title: 'Software Engineer',
     org: 'OurRitual, London',
+    intro:
+      'Agile product team across internal tooling, billing and scheduling integrations, data and test automation for an online therapy platform.',
     points: [
-      'Work in an agile team across data, automation and internal tooling to improve product reliability and team efficiency.',
-      'Built a full-stack internal back-office tool (Next.js, TypeScript, PostgreSQL) for concierge-led therapist matching, integrating Cal.com availability and automating assignment workflows.',
-      'Developed and maintain Playwright test suites that run on every pull request and as daily production smoke tests across key user journeys.',
-      'Built interactive data visualisations on BigQuery so teams can make data-driven decisions.',
-      'Designed Retool interfaces that streamline product and support workflows.',
+      'Built a full-stack internal back office (Next.js, TypeScript, PostgreSQL) for concierge-led therapist matching, integrating Cal.com availability, replacing a yes/no availability check with a slot-based match score, and fixing the availability and capacity data feeding ~320 therapists.',
+      'Shipped self-serve support actions in the back office (subscription cancellation, plan changes, session handoff) across Stripe, Cal.com, Zoom and Customer.io, taking engineering out of routine support requests and ending a manual database-fix pattern behind 5+ prior tickets.',
+      "Automated cancellation of sessions falling inside a member's billing or scheduling pause (Python), with member notifications and correct pay and balance handling, eliminating a manual support task run on 100+ cases a month.",
+      'Diagnosed and redesigned therapist compensation logic that wrongly applied a 1.25x overhead multiplier to one-off sessions, correcting overpayments of up to ~$288 per therapist per pay cycle.',
+      'Traced a billing gap left between two data-migration backfill scripts and restored billing records for 114 sessions (Python, SQL).',
+      'Rebuilt timezone matching to cover 12 US states that span two time zones and the full IANA set of ~400 zones, so new or renamed zones no longer need a code change.',
+      "Led the rebuild of the support team's Retool admin hub over two phases (~35 shipped features) and built a case-management view and member timeline for matching specialists, replacing Notion and spreadsheet tracking.",
+      'Developed Playwright test suites that run on every pull request and as daily production smoke tests, backed by a mock Stripe API so payment funnels can be tested in production without live charges.',
+      'Built BigQuery-backed dashboards and an in-app analytics panel for therapists and supervisors, fixing data accuracy on 7 of 10 charts.',
     ],
-    stack: 'Python, Django, TypeScript, React, AWS, GCP (BigQuery), Docker, PostgreSQL, MongoDB',
+    stack:
+      'TypeScript, Next.js, React, Python, Django, PostgreSQL, SQL, Stripe, Retool, Playwright, GCP (BigQuery), Cal.com, Customer.io, AWS, Docker, MongoDB',
   },
   {
     dates: 'Oct 2023 – Feb 2024',
@@ -60,10 +71,11 @@ export const education: CvEntry[] = [
 ]
 
 export const skills: { group: string; items: string[] }[] = [
-  { group: 'Languages', items: ['Python', 'TypeScript', 'JavaScript', 'SQL', 'HTML/CSS'] },
+  { group: 'Languages', items: ['TypeScript', 'Python', 'JavaScript', 'SQL', 'HTML/CSS'] },
   { group: 'Frameworks', items: ['React', 'Next.js', 'Django', 'Flask', 'Playwright'] },
-  { group: 'Data', items: ['BigQuery', 'PostgreSQL', 'MongoDB', 'Kafka', 'Spark', 'Pandas', 'TensorFlow'] },
-  { group: 'Cloud & tools', items: ['AWS', 'GCP', 'Docker', 'Retool', 'Git'] },
+  { group: 'Data', items: ['PostgreSQL', 'BigQuery', 'MongoDB', 'Kafka', 'Spark', 'Pandas'] },
+  { group: 'Integrations & tools', items: ['Stripe', 'Cal.com', 'Customer.io', 'Zoom', 'Retool', 'Git'] },
+  { group: 'Cloud', items: ['AWS', 'GCP', 'Docker'] },
 ]
 
 export const achievements: string[] = [
