@@ -40,7 +40,7 @@ export function Nav() {
               <a
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="block py-2 text-sm text-slate-300 transition-colors hover:text-accent md:py-0"
+                className="block py-3 text-sm text-slate-300 transition-colors hover:text-accent md:py-0"
               >
                 {l.label}
               </a>

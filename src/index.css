@@ -1,12 +1,14 @@
 @import "tailwindcss";
 
+/* Design system: UI UX Pro Max "Dark Mode (OLED)", fonts self-hosted via Fontsource. */
 @theme {
-  --color-ink: #0b1220;
-  --color-panel: #111a2e;
-  --color-line: #1f2a44;
-  --color-accent: #4fc3dc;
-  --color-accent-warm: #f39237;
-  --font-sans: "Inter", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --color-ink: #020617;
+  --color-panel: #0f172a;
+  --color-line: #1e293b;
+  --color-accent: #22c55e;
+  --color-accent-warm: #fbbf24;
+  --font-sans: "Fira Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, monospace;
 }
 
 html {
@@ -16,13 +18,26 @@ html {
 }
 
 body {
-  @apply bg-ink text-slate-300 antialiased;
+  @apply bg-ink font-sans text-slate-300 antialiased;
+}
+
+h1, h2, h3 {
+  @apply font-mono tracking-tight;
+}
+
+a, button {
+  @apply cursor-pointer;
+}
+
+/* Visible keyboard focus everywhere, never on mouse click. */
+:focus-visible {
+  @apply rounded-sm outline-2 outline-offset-4 outline-accent;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-}
-
-@media print {
-  body { @apply bg-white text-black; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

@@ -6,7 +6,7 @@ export function Hero() {
       {/* Soft glow, a quieter nod to the old bubbles. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/2 h-[32rem] w-[32rem] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl"
+        className="pointer-events-none absolute -top-40 left-1/2 h-[32rem] w-[32rem] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
       />
       <div className="relative mx-auto flex min-h-[calc(100svh-4rem)] max-w-5xl flex-col justify-center px-5 py-20 sm:px-8">
         <p className="mb-4 font-mono text-sm text-accent">Hi, my name is</p>

@@ -4,7 +4,7 @@ import { Section } from './Section'
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-line bg-panel transition hover:-translate-y-1 hover:border-accent/60">
+    <article className="flex flex-col overflow-hidden rounded-xl border border-line bg-panel transition duration-200 hover:border-accent/60 motion-safe:hover:-translate-y-1">
       {project.image ? (
         <img
           src={asset(project.image)}
