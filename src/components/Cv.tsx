@@ -1,5 +1,5 @@
 import { asset } from '../asset'
-import { education, experience, skills, type CvEntry } from '../data/cv'
+import { achievements, education, experience, skills, type CvEntry } from '../data/cv'
 import { profile } from '../data/profile'
 import { Section } from './Section'
 
@@ -14,11 +14,14 @@ function Timeline({ heading, entries }: { heading: string; entries: CvEntry[] })
             <p className="text-xs text-slate-500">{e.dates}</p>
             <p className="font-semibold text-white">{e.title}</p>
             <p className="text-sm text-slate-400">{e.org}</p>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
-              {e.points.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
+            {e.points.length > 0 && (
+              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
+                {e.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            )}
+            {e.stack && <p className="mt-2 font-mono text-xs text-slate-400">Stack: {e.stack}</p>}
           </li>
         ))}
       </ol>
@@ -62,7 +65,17 @@ export function Cv() {
             </dl>
           </div>
         </div>
-        <Timeline heading="Education & training" entries={education} />
+        <div className="space-y-12">
+          <Timeline heading="Education" entries={education} />
+          <div>
+            <h3 className="mb-4 font-mono text-sm uppercase tracking-wider text-accent">Achievements</h3>
+            <ul className="list-disc space-y-1 pl-5 text-sm">
+              {achievements.map((a) => (
+                <li key={a}>{a}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </Section>
   )

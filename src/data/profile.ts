@@ -1,11 +1,11 @@
 export const profile = {
   name: 'Kevin Nguyen',
-  title: 'Software & Data Engineer',
-  tagline: 'I build data pipelines, APIs and the web apps on top of them.',
+  title: 'Software Engineer at OurRitual',
+  tagline: 'I build internal tools, test automation and data pipelines that keep products reliable.',
   quote: 'It isn’t 10,000 hours that creates outliers, it’s 10,000 iterations.',
   about: [
-    'I’m a Software and Data Engineer with a BEng (Hons) in Electrical and Electronic Engineering from Brunel University. My route into code was my final-year project: a convolutional neural network that estimates whether an image is a deepfake.',
-    'Since then I’ve trained in data engineering at Sigma Labs, where I also worked as a Coding Coach Assistant reviewing student pull requests, and built full-stack projects in Python and JavaScript on AWS.',
+    'I’m a software engineer at OurRitual in London, working across data, automation and internal tooling. Recently I built a full-stack back-office tool for therapist matching in Next.js and TypeScript, and I own the Playwright suites that guard our key user journeys in CI and production.',
+    'I got into code through my Electrical and Electronic Engineering degree at Brunel, where my dissertation was a convolutional neural network for deepfake detection. I then trained in software and data engineering at Sigma Labs.',
     'Outside of tech I enjoy public speaking. I placed third in the Jack Petchey Speak Out Challenge.',
   ],
   speakOutUrl: 'https://www.youtube.com/watch?v=hsQ-oJVxoDQ',
